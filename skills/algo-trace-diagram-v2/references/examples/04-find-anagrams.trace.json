@@ -1,0 +1,95 @@
+{
+  "canvas": {
+    "w": 770,
+    "h": 604
+  },
+  "grid": {
+    "kind": "band",
+    "x0": 100,
+    "y0": 160,
+    "w": 50,
+    "h": 20,
+    "gapx": 4,
+    "pitchy": 40
+  },
+  "stages": [
+    {
+      "label": "right=0",
+      "row": 0,
+      "left": 0,
+      "len": 1,
+      "right": 0
+    },
+    {
+      "label": "right=1",
+      "row": 1,
+      "left": 0,
+      "len": 2,
+      "right": 1
+    },
+    {
+      "label": "right=2",
+      "row": 2,
+      "left": 0,
+      "len": 3,
+      "right": 2
+    },
+    {
+      "label": "right=3",
+      "row": 3,
+      "left": 1,
+      "len": 3,
+      "right": 3
+    },
+    {
+      "label": "right=4",
+      "row": 4,
+      "left": 2,
+      "len": 3,
+      "right": 4
+    },
+    {
+      "label": "right=5",
+      "row": 5,
+      "left": 3,
+      "len": 3,
+      "right": 5
+    },
+    {
+      "label": "right=6",
+      "row": 6,
+      "left": 4,
+      "len": 3,
+      "right": 6
+    },
+    {
+      "label": "right=7",
+      "row": 7,
+      "left": 5,
+      "len": 3,
+      "right": 7
+    },
+    {
+      "label": "right=8",
+      "row": 8,
+      "left": 6,
+      "len": 3,
+      "right": 8
+    },
+    {
+      "label": "right=9",
+      "row": 9,
+      "left": 7,
+      "len": 3,
+      "right": 9
+    }
+  ],
+  "rules": [
+    "sliding-window",
+    "monotonic"
+  ],
+  "monotonic": {
+    "left": "up",
+    "right": "up"
+  }
+}

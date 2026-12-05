@@ -1,0 +1,119 @@
+{
+  "canvas": {
+    "w": 680,
+    "h": 648
+  },
+  "grid": {
+    "kind": "linear",
+    "x0": 150,
+    "y0": 168,
+    "w": 56,
+    "h": 36,
+    "gapx": 6,
+    "pitchy": 76
+  },
+  "stages": [
+    {
+      "label": "① 初始",
+      "row": 0,
+      "len": 6,
+      "pointers": {
+        "i": 2,
+        "k": 5,
+        "j": {
+          "side": "right"
+        }
+      },
+      "state": {
+        "j": 2
+      }
+    },
+    {
+      "label": "② 3<6 写 6",
+      "row": 1,
+      "len": 6,
+      "pointers": {
+        "i": 2,
+        "k": 4,
+        "j": {
+          "side": "right"
+        }
+      },
+      "state": {
+        "j": 1
+      }
+    },
+    {
+      "label": "③ 3<5 写 5",
+      "row": 2,
+      "len": 6,
+      "pointers": {
+        "i": 2,
+        "k": 3,
+        "j": {
+          "side": "right"
+        }
+      },
+      "state": {
+        "j": 0
+      }
+    },
+    {
+      "label": "④ 3>2 写 3",
+      "row": 3,
+      "len": 6,
+      "pointers": {
+        "i": 1,
+        "k": 2,
+        "j": {
+          "side": "right"
+        }
+      },
+      "state": {
+        "j": 0
+      }
+    },
+    {
+      "label": "⑤ 2=2 写 2",
+      "row": 4,
+      "len": 6,
+      "pointers": {
+        "i": 1,
+        "k": {
+          "at": 1,
+          "below": true
+        },
+        "j": {
+          "side": "right"
+        }
+      },
+      "state": {
+        "j": -1
+      }
+    },
+    {
+      "label": "⑥ 结束",
+      "row": 5,
+      "len": 6,
+      "pointers": {
+        "i": 1,
+        "k": {
+          "at": 1,
+          "below": true
+        }
+      },
+      "state": {
+        "j": -1
+      }
+    }
+  ],
+  "rules": [
+    "merge-from-back",
+    "monotonic"
+  ],
+  "monotonic": {
+    "i": "down",
+    "j": "down",
+    "k": "down"
+  }
+}

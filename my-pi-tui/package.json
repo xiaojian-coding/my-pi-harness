@@ -1,0 +1,21 @@
+{
+  "name": "my-pi-tui",
+  "version": "0.2.0",
+  "description": "my-pi-harness 的全屏终端 TUI：Node 前端 ⇄ stdio JSON-RPC ⇄ Python 内核",
+  "type": "module",
+  "bin": { "my-agent": "./bin/my-agent.js" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "start": "npm run build && node bin/my-agent.js"
+  },
+  "dependencies": {
+    "@earendil-works/pi-tui": "^0.85.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "@types/node": "^22.13.10"
+  },
+  "license": "MIT"
+}

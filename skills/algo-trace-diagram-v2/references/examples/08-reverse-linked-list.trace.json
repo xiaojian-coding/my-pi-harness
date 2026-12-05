@@ -1,0 +1,64 @@
+{
+  "canvas": {
+    "w": 560,
+    "h": 542
+  },
+  "grid": {
+    "kind": "linear",
+    "x0": 170,
+    "y0": 150,
+    "w": 56,
+    "h": 40,
+    "gapx": 40,
+    "pitchy": 96
+  },
+  "rules": [
+    "monotonic"
+  ],
+  "monotonic": {
+    "prev": "up",
+    "cur": "up"
+  },
+  "stages": [
+    {
+      "label": "① 初始",
+      "row": 0,
+      "len": 3,
+      "state": {
+        "prev": null,
+        "cur": 0,
+        "nxt": null
+      }
+    },
+    {
+      "label": "② 1.next = None",
+      "row": 1,
+      "len": 3,
+      "state": {
+        "prev": 0,
+        "cur": 1,
+        "nxt": 2
+      }
+    },
+    {
+      "label": "③ 2.next = 1",
+      "row": 2,
+      "len": 3,
+      "state": {
+        "prev": 1,
+        "cur": 2,
+        "nxt": null
+      }
+    },
+    {
+      "label": "④ 3.next = 2",
+      "row": 3,
+      "len": 3,
+      "state": {
+        "prev": 2,
+        "cur": null,
+        "nxt": null
+      }
+    }
+  ]
+}

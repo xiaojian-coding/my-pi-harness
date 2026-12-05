@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="604" viewBox="0 0 770 604">
+<title>438. 找到字符串中所有字母异位词 · s = "cbaebabacd", p = "abc"</title>
+<rect x="0" y="0" width="770" height="604" fill="#ffffff"/>
+<text x="40" y="44" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="13" fill="#5a5a5a">438. 所有字母异位词 · s = "cbaebabacd"，p = "abc"，窗口固定长 3</text>
+<circle cx="45" cy="76" r="4" fill="#85B7EB"/><text x="58" y="80" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#5a5a5a">窗口</text><circle cx="107" cy="76" r="4" fill="#5DCAA5"/><text x="120" y="80" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#5a5a5a">命中异位词</text>
+<text x="84" y="132.0" text-anchor="end" font-family="'Microsoft YaHei', sans-serif" font-size="10" fill="#9a9a9a">right</text>
+<rect x="100" y="112" width="50" height="32" rx="6" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/><text x="125.0" y="133.04" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">c</text>
+<text x="125.0" y="104" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">0</text>
+<rect x="154" y="112" width="50" height="32" rx="6" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/><text x="179.0" y="133.04" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">b</text>
+<text x="179.0" y="104" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">1</text>
+<rect x="208" y="112" width="50" height="32" rx="6" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/><text x="233.0" y="133.04" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">a</text>
+<text x="233.0" y="104" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">2</text>
+<rect x="262" y="112" width="50" height="32" rx="6" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/><text x="287.0" y="133.04" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">e</text>
+<text x="287.0" y="104" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">3</text>
+<rect x="316" y="112" width="50" height="32" rx="6" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/><text x="341.0" y="133.04" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">b</text>
+<text x="341.0" y="104" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">4</text>
+<rect x="370" y="112" width="50" height="32" rx="6" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/><text x="395.0" y="133.04" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">a</text>
+<text x="395.0" y="104" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">5</text>
+<rect x="424" y="112" width="50" height="32" rx="6" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/><text x="449.0" y="133.04" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">b</text>
+<text x="449.0" y="104" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">6</text>
+<rect x="478" y="112" width="50" height="32" rx="6" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/><text x="503.0" y="133.04" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">a</text>
+<text x="503.0" y="104" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">7</text>
+<rect x="532" y="112" width="50" height="32" rx="6" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/><text x="557.0" y="133.04" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">c</text>
+<text x="557.0" y="104" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">8</text>
+<rect x="586" y="112" width="50" height="32" rx="6" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/><text x="611.0" y="133.04" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">d</text>
+<text x="611.0" y="104" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">9</text>
+<text x="666" y="104" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="10" fill="#9a9a9a">valid</text>
+<text x="702" y="104" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="10" fill="#9a9a9a">res</text>
+<text x="84" y="174.0" text-anchor="end" font-family="Consolas, monospace" font-size="10" fill="#9a9a9a">0</text>
+<rect x="100" y="160" width="50" height="20" rx="6" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+<text x="666" y="174.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#5a5a5a">1</text>
+<text x="84" y="214.0" text-anchor="end" font-family="Consolas, monospace" font-size="10" fill="#9a9a9a">1</text>
+<rect x="100" y="200" width="104" height="20" rx="6" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+<text x="666" y="214.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#5a5a5a">2</text>
+<text x="84" y="254.0" text-anchor="end" font-family="Consolas, monospace" font-size="10" fill="#9a9a9a">2</text>
+<rect x="100" y="240" width="158" height="20" rx="6" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="1"/>
+<text x="666" y="254.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#0F6E56">3</text>
+<circle cx="702" cy="250.0" r="4" fill="#5DCAA5"/>
+<text x="84" y="294.0" text-anchor="end" font-family="Consolas, monospace" font-size="10" fill="#9a9a9a">3</text>
+<rect x="154" y="280" width="158" height="20" rx="6" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+<text x="666" y="294.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#5a5a5a">2</text>
+<text x="84" y="334.0" text-anchor="end" font-family="Consolas, monospace" font-size="10" fill="#9a9a9a">4</text>
+<rect x="208" y="320" width="158" height="20" rx="6" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+<text x="666" y="334.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#5a5a5a">2</text>
+<text x="84" y="374.0" text-anchor="end" font-family="Consolas, monospace" font-size="10" fill="#9a9a9a">5</text>
+<rect x="262" y="360" width="158" height="20" rx="6" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+<text x="666" y="374.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#5a5a5a">2</text>
+<text x="84" y="414.0" text-anchor="end" font-family="Consolas, monospace" font-size="10" fill="#9a9a9a">6</text>
+<rect x="316" y="400" width="158" height="20" rx="6" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+<text x="666" y="414.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#5a5a5a">1</text>
+<text x="84" y="454.0" text-anchor="end" font-family="Consolas, monospace" font-size="10" fill="#9a9a9a">7</text>
+<rect x="370" y="440" width="158" height="20" rx="6" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+<text x="666" y="454.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#5a5a5a">1</text>
+<text x="84" y="494.0" text-anchor="end" font-family="Consolas, monospace" font-size="10" fill="#9a9a9a">8</text>
+<rect x="424" y="480" width="158" height="20" rx="6" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="1"/>
+<text x="666" y="494.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#0F6E56">3</text>
+<circle cx="702" cy="490.0" r="4" fill="#5DCAA5"/>
+<text x="84" y="534.0" text-anchor="end" font-family="Consolas, monospace" font-size="10" fill="#9a9a9a">9</text>
+<rect x="478" y="520" width="158" height="20" rx="6" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+<text x="666" y="534.0" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#5a5a5a">2</text>
+<path d="M 100 170.0 L 100 210.0 L 100 210.0 L 100 250.0 L 100 250.0 L 100 290.0 L 154 290.0 L 154 330.0 L 208 330.0 L 208 370.0 L 262 370.0 L 262 410.0 L 316 410.0 L 316 450.0 L 370 450.0 L 370 490.0 L 424 490.0 L 424 530.0 L 478 530.0" fill="none" stroke="#c8c8c8" stroke-width="1"/>
+<text x="40" y="578" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#5a5a5a">valid = 计数恰好达标的字符种类数；valid = 3 时窗口就是异位词，记下 left；结果 left = [0, 6]</text>
+</svg>

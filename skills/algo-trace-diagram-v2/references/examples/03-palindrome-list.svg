@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="662" viewBox="0 0 680 662">
+<title>234. 回文链表 · 快慢指针找中点 + 反转前半段</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="0" y="0" width="680" height="662" fill="#ffffff"/>
+<text x="40" y="44" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="13" fill="#5a5a5a">234. 回文链表 · 快慢指针找中点 + 反转前半段</text>
+<circle cx="45" cy="76" r="4" fill="#85B7EB"/><text x="58" y="80" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#5a5a5a">slow / 已反转</text><circle cx="195" cy="76" r="4" fill="#EF9F27"/><text x="208" y="80" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#5a5a5a">fast / 后半段</text><circle cx="345" cy="76" r="4" fill="#d4d4d4"/><text x="358" y="80" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#5a5a5a">未处理</text><rect x="413" y="71" width="10" height="10" rx="2" fill="#ffffff" stroke="#c8c8c8" stroke-dasharray="2 2"/><text x="431" y="80" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#5a5a5a">中点跳过</text>
+<rect x="40" y="96" width="600" height="76" rx="10" fill="#fafafa" stroke="#ececec" stroke-width="1"/>
+<text x="52" y="126" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#1a1a1a">① 初始</text>
+<text x="52" y="160" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#5a5a5a">slow = fast = head = A，prev = None，四条边都还是原样</text>
+<rect x="150" y="106" width="56" height="34" rx="8" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="178" y="119" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">A</text>
+<text x="178" y="133" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">1</text>
+<rect x="246" y="106" width="56" height="34" rx="8" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="274" y="119" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">B</text>
+<text x="274" y="133" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">2</text>
+<rect x="342" y="106" width="56" height="34" rx="8" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="370" y="119" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">C</text>
+<text x="370" y="133" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">3</text>
+<rect x="438" y="106" width="56" height="34" rx="8" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="466" y="119" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">D</text>
+<text x="466" y="133" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">2</text>
+<rect x="534" y="106" width="56" height="34" rx="8" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="562" y="119" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">E</text>
+<text x="562" y="133" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">1</text>
+<line x1="208" y1="123" x2="240" y2="123" stroke="#c8c8c8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="304" y1="123" x2="336" y2="123" stroke="#c8c8c8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="400" y1="123" x2="432" y2="123" stroke="#c8c8c8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="496" y1="123" x2="528" y2="123" stroke="#c8c8c8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<circle cx="171" cy="100" r="4" fill="#85B7EB"/>
+<circle cx="185" cy="100" r="4" fill="#EF9F27"/>
+<rect x="40" y="186" width="600" height="76" rx="10" fill="#fafafa" stroke="#ececec" stroke-width="1"/>
+<text x="52" y="216" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#1a1a1a">② 第 1 轮</text>
+<text x="52" y="250" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#5a5a5a">fast 跳到 C；nxt 暂存 B；A.next 置空；prev 移到 A；slow 移到 B</text>
+<rect x="150" y="196" width="56" height="34" rx="8" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+<text x="178" y="209" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">A</text>
+<text x="178" y="223" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">1</text>
+<rect x="246" y="196" width="56" height="34" rx="8" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="274" y="209" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">B</text>
+<text x="274" y="223" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">2</text>
+<rect x="342" y="196" width="56" height="34" rx="8" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="370" y="209" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">C</text>
+<text x="370" y="223" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">3</text>
+<rect x="438" y="196" width="56" height="34" rx="8" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="466" y="209" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">D</text>
+<text x="466" y="223" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">2</text>
+<rect x="534" y="196" width="56" height="34" rx="8" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="562" y="209" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">E</text>
+<text x="562" y="223" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">1</text>
+<line x1="304" y1="213" x2="336" y2="213" stroke="#c8c8c8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="400" y1="213" x2="432" y2="213" stroke="#c8c8c8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="496" y1="213" x2="528" y2="213" stroke="#c8c8c8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="242" y="216" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="9" fill="#9a9a9a">None</text>
+<circle cx="274" cy="190" r="4" fill="#85B7EB"/>
+<circle cx="370" cy="190" r="4" fill="#EF9F27"/>
+<circle cx="178" cy="190" r="4" fill="#9a9a9a"/>
+<rect x="40" y="276" width="600" height="76" rx="10" fill="#fafafa" stroke="#ececec" stroke-width="1"/>
+<text x="52" y="306" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#1a1a1a">③ 第 2 轮</text>
+<text x="52" y="340" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#5a5a5a">fast 跳到 E；nxt 暂存 C；B.next 改指 A；prev 到 B；slow 到 C，随后退出循环</text>
+<rect x="150" y="286" width="56" height="34" rx="8" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+<text x="178" y="299" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">A</text>
+<text x="178" y="313" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">1</text>
+<rect x="246" y="286" width="56" height="34" rx="8" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+<text x="274" y="299" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">B</text>
+<text x="274" y="313" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">2</text>
+<rect x="342" y="286" width="56" height="34" rx="8" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="370" y="299" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">C</text>
+<text x="370" y="313" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">3</text>
+<rect x="438" y="286" width="56" height="34" rx="8" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="466" y="299" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">D</text>
+<text x="466" y="313" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">2</text>
+<rect x="534" y="286" width="56" height="34" rx="8" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="562" y="299" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">E</text>
+<text x="562" y="313" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">1</text>
+<line x1="400" y1="303" x2="432" y2="303" stroke="#c8c8c8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="496" y1="303" x2="528" y2="303" stroke="#c8c8c8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="248" y1="303" x2="206" y2="303" stroke="#85B7EB" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="318" y="306" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="9" fill="#9a9a9a">断开</text>
+<circle cx="370" cy="280" r="4" fill="#85B7EB"/>
+<circle cx="562" cy="280" r="4" fill="#EF9F27"/>
+<circle cx="274" cy="280" r="4" fill="#9a9a9a"/>
+<rect x="40" y="366" width="600" height="76" rx="10" fill="#fafafa" stroke="#ececec" stroke-width="1"/>
+<text x="52" y="396" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#1a1a1a">④ 跳中点</text>
+<text x="52" y="430" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#5a5a5a">fast = E 非空 → 奇数个节点，slow 从 C 再走一步到 D；中点 C 自己不参与比较</text>
+<rect x="150" y="376" width="56" height="34" rx="8" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+<text x="178" y="389" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">A</text>
+<text x="178" y="403" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">1</text>
+<rect x="246" y="376" width="56" height="34" rx="8" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+<text x="274" y="389" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">B</text>
+<text x="274" y="403" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">2</text>
+<rect x="342" y="376" width="56" height="34" rx="8" fill="#ffffff" stroke="#c8c8c8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="370" y="389" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">C</text>
+<text x="370" y="403" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">3</text>
+<rect x="438" y="376" width="56" height="34" rx="8" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="466" y="389" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">D</text>
+<text x="466" y="403" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">2</text>
+<rect x="534" y="376" width="56" height="34" rx="8" fill="#ffffff" stroke="#d4d4d4" stroke-width="1"/>
+<text x="562" y="389" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">E</text>
+<text x="562" y="403" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">1</text>
+<line x1="400" y1="393" x2="432" y2="393" stroke="#c8c8c8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="496" y1="393" x2="528" y2="393" stroke="#c8c8c8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="248" y1="393" x2="206" y2="393" stroke="#85B7EB" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="318" y="396" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="9" fill="#9a9a9a">断开</text>
+<circle cx="466" cy="370" r="4" fill="#85B7EB"/>
+<circle cx="562" cy="370" r="4" fill="#EF9F27"/>
+<circle cx="274" cy="370" r="4" fill="#9a9a9a"/>
+<rect x="40" y="456" width="600" height="76" rx="10" fill="#fafafa" stroke="#ececec" stroke-width="1"/>
+<text x="52" y="486" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#1a1a1a">⑤ 比较 1</text>
+<text x="52" y="520" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#5a5a5a">prev = B（值 2）对比 slow = D（值 2）→ 相等，两人各前移一格，变成 A 和 E</text>
+<rect x="150" y="466" width="56" height="34" rx="8" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+<text x="178" y="479" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">A</text>
+<text x="178" y="493" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">1</text>
+<rect x="246" y="466" width="56" height="34" rx="8" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+<text x="274" y="479" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">B</text>
+<text x="274" y="493" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">2</text>
+<rect x="342" y="466" width="56" height="34" rx="8" fill="#ffffff" stroke="#c8c8c8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="370" y="479" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">C</text>
+<text x="370" y="493" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">3</text>
+<rect x="438" y="466" width="56" height="34" rx="8" fill="#FAEEDA" stroke="#EF9F27" stroke-width="1"/>
+<text x="466" y="479" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">D</text>
+<text x="466" y="493" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">2</text>
+<rect x="534" y="466" width="56" height="34" rx="8" fill="#FAEEDA" stroke="#EF9F27" stroke-width="1"/>
+<text x="562" y="479" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">E</text>
+<text x="562" y="493" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">1</text>
+<line x1="400" y1="483" x2="432" y2="483" stroke="#c8c8c8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="496" y1="483" x2="528" y2="483" stroke="#c8c8c8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="248" y1="483" x2="206" y2="483" stroke="#85B7EB" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="318" y="486" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="9" fill="#9a9a9a">断开</text>
+<circle cx="466" cy="460" r="4" fill="#85B7EB"/>
+<circle cx="562" cy="460" r="4" fill="#EF9F27"/>
+<circle cx="274" cy="460" r="4" fill="#9a9a9a"/>
+<rect x="40" y="546" width="600" height="76" rx="10" fill="#fafafa" stroke="#ececec" stroke-width="1"/>
+<text x="52" y="576" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#1a1a1a">⑥ 比较 2</text>
+<text x="52" y="610" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#5a5a5a">prev = A（值 1）对比 slow = E（值 1）→ 相等，再前移两者都为 None，返回 True</text>
+<rect x="150" y="556" width="56" height="34" rx="8" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+<text x="178" y="569" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">A</text>
+<text x="178" y="583" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">1</text>
+<rect x="246" y="556" width="56" height="34" rx="8" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+<text x="274" y="569" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">B</text>
+<text x="274" y="583" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">2</text>
+<rect x="342" y="556" width="56" height="34" rx="8" fill="#ffffff" stroke="#c8c8c8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="370" y="569" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">C</text>
+<text x="370" y="583" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">3</text>
+<rect x="438" y="556" width="56" height="34" rx="8" fill="#FAEEDA" stroke="#EF9F27" stroke-width="1"/>
+<text x="466" y="569" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">D</text>
+<text x="466" y="583" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">2</text>
+<rect x="534" y="556" width="56" height="34" rx="8" fill="#FAEEDA" stroke="#EF9F27" stroke-width="1"/>
+<text x="562" y="569" text-anchor="middle" font-family="Consolas, monospace" font-size="9" fill="#9a9a9a">E</text>
+<text x="562" y="583" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#1a1a1a">1</text>
+<line x1="400" y1="573" x2="432" y2="573" stroke="#c8c8c8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="496" y1="573" x2="528" y2="573" stroke="#c8c8c8" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="248" y1="573" x2="206" y2="573" stroke="#85B7EB" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="318" y="576" text-anchor="middle" font-family="'Microsoft YaHei', sans-serif" font-size="9" fill="#9a9a9a">断开</text>
+<circle cx="555" cy="550" r="4" fill="#85B7EB"/>
+<circle cx="569" cy="550" r="4" fill="#EF9F27"/>
+<circle cx="178" cy="550" r="4" fill="#9a9a9a"/>
+<text x="40" y="636" text-anchor="start" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#5a5a5a">蓝点 = slow，橙点 = fast，灰点 = prev；虚线格 = 中点，不参与比较；反向箭头 = next 已反转</text>
+</svg>

@@ -1,0 +1,74 @@
+{
+  "canvas": {
+    "w": 680,
+    "h": 662
+  },
+  "grid": {
+    "kind": "linear",
+    "x0": 150,
+    "y0": 106,
+    "w": 56,
+    "h": 34,
+    "gapx": 40,
+    "pitchy": 90
+  },
+  "stages": [
+    {
+      "label": "① 初始",
+      "row": 0,
+      "len": 5,
+      "state": {
+        "slow": 0,
+        "fast": 0
+      }
+    },
+    {
+      "label": "② 第 1 轮",
+      "row": 1,
+      "len": 5,
+      "state": {
+        "slow": 1,
+        "fast": 2
+      }
+    },
+    {
+      "label": "③ 第 2 轮",
+      "row": 2,
+      "len": 5,
+      "state": {
+        "slow": 2,
+        "fast": 4
+      }
+    },
+    {
+      "label": "④ 跳中点",
+      "row": 3,
+      "len": 5,
+      "state": {
+        "slow": 3,
+        "fast": 4
+      }
+    },
+    {
+      "label": "⑤ 比较 1",
+      "row": 4,
+      "len": 5,
+      "state": {
+        "slow": 3,
+        "fast": 4
+      }
+    },
+    {
+      "label": "⑥ 比较 2",
+      "row": 5,
+      "len": 5,
+      "state": {
+        "slow": 4,
+        "fast": 4
+      }
+    }
+  ],
+  "rules": [
+    "slow-fast"
+  ]
+}
